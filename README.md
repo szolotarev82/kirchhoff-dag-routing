@@ -7,6 +7,7 @@ By introducing a single structural power exponent $k \in [1, +\infty)$, this fra
 ## Mathematical Foundation
 
 ### 1. Problem Formulation
+
 Given a DAG $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ with node-arc incidence matrix $A$, external demand vector $I_{\text{ext}}$, link capacities $C_i$, and free-flow latencies $t_i$, we minimize the total network delay:
 
 $$\min_{f} \; D(f) = \sum_{i=1}^{M} \left( t_i f_i + \beta \frac{f_i}{C_i - f_i} \right)$$
@@ -16,6 +17,7 @@ subject to Kirchhoff's Current Law (flow conservation) and capacity bounds:
 $$A f = I_{\text{ext}}, \qquad 0 \le f_i < C_i, \quad i = 1, \dots, M$$
 
 ### 2. Kron's Tensor Transformation & Generalized Ohm's Law
+
 Following **Gabriel Kron's tensor network analysis**, an arbitrary DAG can be mapped into a basis of parallel path flows $\tilde{f}$ ($f = C\tilde{f}$), keeping the generalized $k$-th order dissipated power invariant ($P_k(\varphi) = \tilde{P}_k(\tilde{\varphi}) = \text{inv}$):
 
 $$P_k(\varphi) = \sum_{i=1}^{M} \varphi_i^k \cdot \left( \frac{1}{f_i^{k-1}} \frac{\partial D}{\partial f_i} \right) \longrightarrow \min$$
@@ -24,12 +26,15 @@ Equating voltage drops across parallel paths ($\partial P_k / \partial \tilde{\v
 
 $$R_i = \frac{1}{f_i} \left( \frac{\partial D}{\partial f_i} \right)^{\frac{1}{k-1}}, \qquad G_i = \frac{1}{R_i} = \frac{f_i}{\left( \frac{\partial D}{\partial f_i} \right)^{\frac{1}{k-1}}}$$
 
-At each iteration, auxiliary currents $\varphi$ are obtained by solving the linear nodal potential system $\big(A \cdot \mathrm{diag}(G) \cdot A^T\big) U = I_{\text{ext}}$, followed by a step $f^{(n+1)} = f^{(n)} + \alpha (\varphi - f^{(n)})$ with active-set zero-locking for directional cross-edges.
+At each iteration, auxiliary currents $\varphi$ are obtained by solving the linear nodal potential system, followed by a relaxation step with active-set zero-locking for directional cross-edges:
+
+$$\big(A \cdot \mathrm{diag}(G) \cdot A^T\big) U = I_{\text{ext}}, \qquad f^{(n+1)} = f^{(n)} + \alpha \big(\varphi - f^{(n)}\big)$$
 
 ### 3. Unified Algorithm Scale by Parameter $k$
+
 * **$k = 1$ (Frank–Wolfe Limit):** $P_1(\varphi) = \sum \varphi_i (\partial D / \partial f_i)$ reduces directly to the classical all-or-nothing shortest-path subproblem (Dijkstra / Bellman–Ford), suffering from zigzagging near the optimum.
 * **$k \in (1, 2)$ (Curvature-Matched Acceleration):** For M/M/1 hyperbolic queueing delays, setting $k_{\text{opt}} = 5/3 \approx 1.67$ matches the third-order decay rate of Newton's method without computing second derivatives (Hessians).
-* **$k = 2$ (Base Thomson / Kirchhoff Solver):** Standard quadratic power dissipation ($G_i = f_i / (\partial D / \partial f_i)$), guaranteeing exact KKT stationarity and monotonic descent.
+* **$k = 2$ (Base Thomson / Kirchhoff Solver):** Standard quadratic power dissipation where conductance simplifies to linear ratio $G_i = f_i / D'_i$, guaranteeing exact KKT stationarity and monotonic descent.
 * **$k > 2$ (Smoothed Regime):** High-order root extraction dampens derivative spikes on noisy cost functions.
 
 ## Benchmark Topology (`BuildBridgeDAG`)
