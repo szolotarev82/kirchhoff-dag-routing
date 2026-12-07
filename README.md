@@ -95,7 +95,7 @@ Stopping tolerance: `1e-6` | Total Demand: `115 Gbps`
 ## Quick Start
 
 ```bash
-git clone https://github.com
+git clone https://github.com/szolotarev82/kirchhoff-dag-routing.git
 cd kirchhoff-dag-routing
 go mod tidy
 go run main.go
