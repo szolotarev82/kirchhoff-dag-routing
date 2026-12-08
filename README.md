@@ -1,3 +1,4 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24958437.svg)](https://doi.org/10.5281/zenodo.24958437)
 # Kirchhoff-DAG-Routing: Generalized Energetic Traffic Assignment ($k \ge 1$)
 
 A fast Go implementation and benchmark of a **generalized energetic routing algorithm** for arbitrary **Directed Acyclic Graphs (DAGs)** with directional cross-edges (Wheatstone-style bridges).
